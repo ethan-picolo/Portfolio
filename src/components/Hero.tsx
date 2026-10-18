@@ -1,9 +1,11 @@
 "use client";
 
 import { motion, useReducedMotion } from "framer-motion";
+import Image from "next/image";
 import { useLang, t } from "@/lib/i18n";
 import { hero, contact } from "@/content/site";
 import { ArrowUpRight, ArrowRight } from "./icons";
+import portrait from "@/assets/portrait.webp";
 
 export function Hero() {
   const { lang } = useLang();
@@ -60,21 +62,38 @@ export function Hero() {
           {t(hero.kicker, lang)}
         </motion.p>
 
-        {/* Titre display */}
-        <motion.h1
-          variants={container}
-          initial="hidden"
-          animate="show"
-          className="display-title max-w-[15ch] text-[13vw] font-semibold text-ink sm:text-[9vw] lg:text-[7.4rem]"
-        >
-          {lines.map((l, i) => (
-            <span key={i} className="block overflow-hidden">
-              <motion.span variants={line} className="block">
-                {l}
-              </motion.span>
-            </span>
-          ))}
-        </motion.h1>
+        {/* Titre display + portrait */}
+        <div className="grid items-center gap-8 lg:grid-cols-[1fr_auto] lg:gap-12">
+          <motion.h1
+            variants={container}
+            initial="hidden"
+            animate="show"
+            className="display-title max-w-[15ch] text-[13vw] font-semibold text-ink sm:text-[9vw] lg:text-[6.8rem]"
+          >
+            {lines.map((l, i) => (
+              <span key={i} className="block overflow-hidden">
+                <motion.span variants={line} className="block">
+                  {l}
+                </motion.span>
+              </span>
+            ))}
+          </motion.h1>
+
+          <motion.div
+            initial={{ opacity: 0, scale: 0.96, y: 10 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
+            className="order-first mx-auto w-40 overflow-hidden rounded-card border border-line shadow-[0_28px_70px_-30px_rgba(11,18,32,0.5)] sm:w-52 lg:order-none lg:mx-0 lg:w-[260px] lg:justify-self-end"
+          >
+            <Image
+              src={portrait}
+              alt="Ethan Picolo, étudiant en cybersécurité & réseaux"
+              className="h-auto w-full object-cover"
+              sizes="(min-width: 1024px) 260px, 45vw"
+              priority
+            />
+          </motion.div>
+        </div>
 
         <div className="mt-10 grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-end">
           {/* Intro + CTA */}
