@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Space_Grotesk } from "next/font/google";
+import { Inter } from "next/font/google";
 import { LangProvider } from "@/lib/i18n";
 import "./globals.css";
 
@@ -7,13 +7,6 @@ const inter = Inter({
   subsets: ["latin"],
   variable: "--font-sans",
   display: "swap",
-});
-
-const spaceGrotesk = Space_Grotesk({
-  subsets: ["latin"],
-  variable: "--font-display",
-  display: "swap",
-  weight: ["500", "600", "700"],
 });
 
 const SITE_URL = "https://ethan-picolo.github.io/Portfolio"; // TODO — remplacer si tu ajoutes un domaine perso
@@ -25,7 +18,7 @@ export const metadata: Metadata = {
     template: "%s · Ethan Picolo",
   },
   description:
-    "Ethan Picolo, étudiant en Bachelor Cybersécurité & Réseaux à l'EFREI Paris-Panthéon-Assas. Analyse de menaces, réponse à incident, automatisation Python. Stage juin-juillet 2027, alternance septembre 2027.",
+    "Ethan Picolo, étudiant en Bachelor Cybersécurité & Réseaux à l'EFREI Paris-Panthéon-Assas. Je cherche un stage du 7 juin au 16 juillet 2027 et une alternance à partir de septembre 2027.",
   keywords: [
     "Ethan Picolo",
     "cybersécurité",
@@ -48,7 +41,7 @@ export const metadata: Metadata = {
     url: SITE_URL,
     title: "Ethan Picolo · Cybersécurité & Réseaux",
     description:
-      "Étudiant en Cybersécurité & Réseaux à l'EFREI. Analyse de menaces, réponse à incident, automatisation Python.",
+      "Étudiant en cybersécurité et réseaux à l'EFREI. Je cherche un stage en juin-juillet 2027, puis une alternance en septembre 2027.",
     siteName: "Ethan Picolo",
     images: [
       {
@@ -63,7 +56,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Ethan Picolo · Cybersécurité & Réseaux",
     description:
-      "Étudiant en Cybersécurité & Réseaux à l'EFREI. Analyse de menaces, réponse à incident, automatisation Python.",
+      "Étudiant en cybersécurité et réseaux à l'EFREI. Je cherche un stage en juin-juillet 2027, puis une alternance en septembre 2027.",
     images: [`${SITE_URL}/og.png`],
   },
   robots: { index: true, follow: true },
@@ -80,11 +73,8 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="fr" className={`${inter.variable} ${spaceGrotesk.variable}`} suppressHydrationWarning>
-      <body className="grain antialiased">
-        <div className="ambient" aria-hidden>
-          <span />
-        </div>
+    <html lang="fr" className={inter.variable} suppressHydrationWarning>
+      <body className="font-sans">
         <LangProvider>{children}</LangProvider>
       </body>
     </html>
