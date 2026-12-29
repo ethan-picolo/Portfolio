@@ -3,10 +3,10 @@
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { useLang, t } from "@/lib/i18n";
-import { contact, contactSection, faq } from "@/content/site";
+import { contact, contactSection, faq, hero } from "@/content/site";
 import { Section, SectionLabel } from "./ui";
 import { Reveal } from "./Reveal";
-import { ArrowUpRight, Mail, LinkedIn, GitHub, Calendar, Plus } from "./icons";
+import { ArrowUpRight, Mail, LinkedIn, GitHub, Calendar, Download, Plus } from "./icons";
 
 export function Contact() {
   const { lang } = useLang();
@@ -47,6 +47,10 @@ export function Contact() {
                   <Calendar className="h-4 w-4" />
                 </a>
               )}
+              <a href={contact.cv} download className="btn-ghost">
+                {t(hero.ctaCv, lang)}
+                <Download className="h-4 w-4" />
+              </a>
             </div>
           </Reveal>
 

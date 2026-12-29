@@ -12,6 +12,8 @@ const nextConfig = {
   trailingSlash: true,
   images: { unoptimized: true },
   basePath: isPages ? `/${repo}` : "",
+  // Permet aux liens vers public/ (ex. le CV) de connaître le préfixe.
+  env: { NEXT_PUBLIC_BASE_PATH: isPages ? `/${repo}` : "" },
   assetPrefix: isPages ? `/${repo}/` : "",
 };
 

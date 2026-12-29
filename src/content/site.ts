@@ -68,10 +68,11 @@ export interface FaqItem {
 export const contact = {
   name: "Ethan Picolo",
   email: "ethan.picolo@outlook.com",
-  phone: "+33 6 67 83 29 72",
   location: { fr: "Île-de-France", en: "Île-de-France, France" },
   linkedin: "https://www.linkedin.com/in/ethan-picolo",
   calendly: "https://calendly.com/ethan-picolo/30min",
+  // CV servi depuis public/ (version sans numéro de téléphone)
+  cv: `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/cv/CV_Ethan_Picolo.pdf`,
   // TODO — ajoute ton lien GitHub public quand il sera prêt
   github: "", // ex: "https://github.com/ethan-picolo"
 };
@@ -115,6 +116,7 @@ export const hero = {
   },
   ctaPrimary: { fr: "Travaillons ensemble", en: "Let's work together" },
   ctaSecondary: { fr: "Voir mes projets", en: "See my projects" },
+  ctaCv: { fr: "Télécharger mon CV", en: "Download my CV (French)" },
   badges: ["Python", "SQL", "EDR", "SIEM / XDR", "Active Directory", "Linux"],
 };
 
