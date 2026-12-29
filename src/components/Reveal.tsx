@@ -13,16 +13,13 @@ interface RevealProps {
 
 /**
  * Révèle son contenu en fondu + translation lorsqu'il entre dans le viewport.
- * Respecte prefers-reduced-motion (pas d'animation si activé).
+ * Respecte prefers-reduced-motion (apparition immédiate si activé).
+ * Le même élément est toujours rendu : le HTML statique contient opacity:0, et
+ * changer de balise à l'hydratation laisserait le contenu invisible.
  */
 export function Reveal({ children, delay = 0, y = 18, className, as = "div" }: RevealProps) {
   const reduce = useReducedMotion();
   const MotionTag = motion[as];
-
-  if (reduce) {
-    const Tag = as;
-    return <Tag className={className}>{children}</Tag>;
-  }
 
   return (
     <MotionTag
@@ -30,7 +27,7 @@ export function Reveal({ children, delay = 0, y = 18, className, as = "div" }: R
       initial={{ opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-60px" }}
-      transition={{ duration: 0.6, delay, ease: [0.22, 1, 0.36, 1] }}
+      transition={reduce ? { duration: 0 } : { duration: 0.6, delay, ease: [0.22, 1, 0.36, 1] }}
     >
       {children}
     </MotionTag>

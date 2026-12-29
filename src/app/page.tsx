@@ -18,7 +18,7 @@ const jsonLd = {
   jobTitle: "Étudiant en Cybersécurité & Réseaux",
   email: `mailto:${contact.email}`,
   url: "https://ethan-picolo.github.io/Portfolio",
-  address: { "@type": "PostalAddress", addressLocality: "Bry-sur-Marne", addressCountry: "FR" },
+  address: { "@type": "PostalAddress", addressRegion: "Île-de-France", addressCountry: "FR" },
   alumniOf: [
     { "@type": "CollegeOrUniversity", name: "EFREI Paris-Panthéon-Assas" },
     { "@type": "EducationalOrganization", name: "Lycée Polyvalent Louis Armand" },
