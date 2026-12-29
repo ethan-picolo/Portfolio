@@ -1,35 +1,51 @@
 "use client";
 
 import { useLang, t } from "@/lib/i18n";
-import { skills } from "@/content/site";
-import { Section, SectionLabel } from "./ui";
-import { Reveal } from "./Reveal";
+import { path, skills } from "@/content/site";
+
+const row = "grid gap-1 border-t border-line py-5 md:grid-cols-[260px_1fr] md:gap-8";
 
 export function Skills() {
   const { lang } = useLang();
 
   return (
-    <Section id="skills">
-      <Reveal>
-        <SectionLabel>{t(skills.label, lang)}</SectionLabel>
-      </Reveal>
-
-      <div className="mt-10 grid gap-2.5 sm:grid-cols-2">
-        {skills.groups.map((group, gi) => (
-          <Reveal key={t(group.label, lang)} delay={0.05 * gi}>
-            <div className="glass glass-hover flex h-full flex-col rounded-card p-6 sm:p-7">
-              <h3 className="mb-4 text-xs uppercase tracking-label text-faint">{t(group.label, lang)}</h3>
-              <ul className="flex flex-wrap gap-2">
-                {group.items.map((item) => (
-                  <li key={item} className="chip">
-                    {item}
-                  </li>
-                ))}
-              </ul>
+    <div className="bg-surface py-20 sm:py-28">
+      <section id="skills" className="page scroll-mt-24">
+        <h2 className="title">{t(skills.title, lang)}</h2>
+        <dl className="mt-10 text-[17px] leading-relaxed">
+          {skills.rows.map((r) => (
+            <div key={r.label.en} className={row}>
+              <dt className="font-semibold">{t(r.label, lang)}</dt>
+              <dd>{t(r.value, lang)}</dd>
             </div>
-          </Reveal>
-        ))}
-      </div>
-    </Section>
+          ))}
+        </dl>
+      </section>
+
+      <section id="path" className="page mt-20 scroll-mt-24 sm:mt-28">
+        <h2 className="title">{t(path.title, lang)}</h2>
+        <dl className="mt-10 text-[17px] leading-relaxed">
+          {path.items.map((item) => (
+            <div key={item.period.en} className={row}>
+              <dt className="text-muted">{t(item.period, lang)}</dt>
+              <dd>
+                <span className="font-semibold">{t(item.name, lang)}</span>
+                <br />
+                {t(item.detail, lang)}
+              </dd>
+            </div>
+          ))}
+        </dl>
+        <h3 className="mt-14 text-2xl font-semibold tracking-tight">{t(path.certTitle, lang)}</h3>
+        <dl className="mt-5 text-[17px] leading-relaxed">
+          {path.certs.map((c) => (
+            <div key={c.issuer} className={row}>
+              <dt className="font-semibold">{c.issuer}</dt>
+              <dd>{c.names}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+    </div>
   );
 }
