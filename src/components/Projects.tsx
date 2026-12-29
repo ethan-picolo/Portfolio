@@ -50,31 +50,34 @@ export function Projects() {
             </Reveal>
             <Reveal delay={0.05}>
               <h2 className="display-title mt-6 text-3xl font-semibold text-ink sm:text-4xl">
-                {lang === "fr" ? "Autres réalisations" : "More work"}
+                {lang === "fr" ? "Aussi réalisé" : "Also built"}
               </h2>
             </Reveal>
           </div>
 
-          <Reveal delay={0.1}>
-            <div className="flex gap-2">
-              <button
-                onClick={() => scrollBy(-1)}
-                disabled={!canPrev}
-                aria-label={lang === "fr" ? "Précédent" : "Previous"}
-                className="grid h-11 w-11 place-items-center rounded-full border border-line text-ink transition-all hover:bg-surface disabled:opacity-30 disabled:hover:bg-transparent"
-              >
-                <ArrowLeft className="h-5 w-5" />
-              </button>
-              <button
-                onClick={() => scrollBy(1)}
-                disabled={!canNext}
-                aria-label={lang === "fr" ? "Suivant" : "Next"}
-                className="grid h-11 w-11 place-items-center rounded-full border border-line text-ink transition-all hover:bg-surface disabled:opacity-30 disabled:hover:bg-transparent"
-              >
-                <ArrowRight className="h-5 w-5" />
-              </button>
-            </div>
-          </Reveal>
+          {/* Flèches utiles seulement avec plusieurs projets */}
+          {projects.items.length > 1 && (
+            <Reveal delay={0.1}>
+              <div className="flex gap-2">
+                <button
+                  onClick={() => scrollBy(-1)}
+                  disabled={!canPrev}
+                  aria-label={lang === "fr" ? "Précédent" : "Previous"}
+                  className="grid h-11 w-11 place-items-center rounded-full border border-line text-ink transition-all hover:bg-surface disabled:opacity-30 disabled:hover:bg-transparent"
+                >
+                  <ArrowLeft className="h-5 w-5" />
+                </button>
+                <button
+                  onClick={() => scrollBy(1)}
+                  disabled={!canNext}
+                  aria-label={lang === "fr" ? "Suivant" : "Next"}
+                  className="grid h-11 w-11 place-items-center rounded-full border border-line text-ink transition-all hover:bg-surface disabled:opacity-30 disabled:hover:bg-transparent"
+                >
+                  <ArrowRight className="h-5 w-5" />
+                </button>
+              </div>
+            </Reveal>
+          )}
         </div>
       </div>
 

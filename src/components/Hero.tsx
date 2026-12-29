@@ -4,7 +4,7 @@ import { motion, useReducedMotion } from "framer-motion";
 import Image from "next/image";
 import { useLang, t } from "@/lib/i18n";
 import { hero, contact } from "@/content/site";
-import { ArrowUpRight, ArrowRight } from "./icons";
+import { ArrowUpRight, ArrowRight, Download } from "./icons";
 import portrait from "@/assets/portrait.webp";
 
 export function Hero() {
@@ -109,6 +109,10 @@ export function Hero() {
               <a href="#projects" className="btn-ghost">
                 {t(hero.ctaSecondary, lang)}
                 <ArrowRight className="h-4 w-4" />
+              </a>
+              <a href={contact.cv} download className="btn-ghost">
+                {t(hero.ctaCv, lang)}
+                <Download className="h-4 w-4" />
               </a>
             </motion.div>
           </motion.div>

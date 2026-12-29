@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     template: "%s · Ethan Picolo",
   },
   description:
-    "Ethan Picolo, étudiant en Bachelor Cybersécurité & Réseaux à l'EFREI Paris-Panthéon-Assas. Analyse de menaces, réponse à incident, automatisation Python. En recherche de stage.",
+    "Ethan Picolo, étudiant en Bachelor Cybersécurité & Réseaux à l'EFREI Paris-Panthéon-Assas. Analyse de menaces, réponse à incident, automatisation Python. Stage juin-juillet 2027, alternance septembre 2027.",
   keywords: [
     "Ethan Picolo",
     "cybersécurité",

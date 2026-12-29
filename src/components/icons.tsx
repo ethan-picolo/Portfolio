@@ -20,6 +20,16 @@ export function ArrowUpRight(props: IconProps) {
   );
 }
 
+export function Download(props: IconProps) {
+  return (
+    <svg {...base} {...props}>
+      <path d="M12 4v11" />
+      <path d="m7 11 5 5 5-5" />
+      <path d="M5 20h14" />
+    </svg>
+  );
+}
+
 export function ArrowRight(props: IconProps) {
   return (
     <svg {...base} {...props}>

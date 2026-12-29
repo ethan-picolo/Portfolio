@@ -14,7 +14,7 @@ export function Skills() {
         <SectionLabel>{t(skills.label, lang)}</SectionLabel>
       </Reveal>
 
-      <div className="mt-10 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="mt-10 grid gap-2.5 sm:grid-cols-2">
         {skills.groups.map((group, gi) => (
           <Reveal key={t(group.label, lang)} delay={0.05 * gi}>
             <div className="glass glass-hover flex h-full flex-col rounded-card p-6 sm:p-7">

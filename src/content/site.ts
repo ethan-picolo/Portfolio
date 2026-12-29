@@ -68,10 +68,11 @@ export interface FaqItem {
 export const contact = {
   name: "Ethan Picolo",
   email: "ethan.picolo@outlook.com",
-  phone: "+33 6 67 83 29 72",
-  location: { fr: "Bry-sur-Marne, France", en: "Bry-sur-Marne, France" },
+  location: { fr: "Île-de-France", en: "Île-de-France, France" },
   linkedin: "https://www.linkedin.com/in/ethan-picolo",
   calendly: "https://calendly.com/ethan-picolo/30min",
+  // CV servi depuis public/ (version sans numéro de téléphone)
+  cv: `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/cv/CV_Ethan_Picolo.pdf`,
   // TODO — ajoute ton lien GitHub public quand il sera prêt
   github: "", // ex: "https://github.com/ethan-picolo"
 };
@@ -81,7 +82,7 @@ export const contact = {
  * ──────────────────────────────────────────────────────────── */
 export const nav = {
   taglineLine1: { fr: "Cybersécurité & Réseaux.", en: "Cybersecurity & Networks." },
-  taglineLine2: { fr: "En recherche de stage.", en: "Open to internships." },
+  taglineLine2: { fr: "Stage et alternance 2027.", en: "Internship & apprenticeship 2027." },
   cta: { fr: "Me contacter", en: "Get in touch" },
   links: [
     { id: "about", label: { fr: "À propos", en: "About" } },
@@ -96,7 +97,10 @@ export const nav = {
  * Hero
  * ──────────────────────────────────────────────────────────── */
 export const hero = {
-  status: { fr: "Disponible pour un stage", en: "Available for an internship" },
+  status: {
+    fr: "Stage 7 juin - 16 juillet 2027 · Alternance\u00a0sept.\u00a02027",
+    en: "Internship 7 June - 16 July 2027 · Apprenticeship\u00a0Sept.\u00a02027",
+  },
   kicker: {
     fr: "Étudiant en Cybersécurité & Réseaux",
     en: "Cybersecurity & Networks student",
@@ -112,6 +116,7 @@ export const hero = {
   },
   ctaPrimary: { fr: "Travaillons ensemble", en: "Let's work together" },
   ctaSecondary: { fr: "Voir mes projets", en: "See my projects" },
+  ctaCv: { fr: "Télécharger mon CV", en: "Download my CV (French)" },
   badges: ["Python", "SQL", "EDR", "SIEM / XDR", "Active Directory", "Linux"],
 };
 
@@ -138,7 +143,7 @@ export const about = {
   },
   facts: [
     { k: { fr: "École", en: "School" }, v: "EFREI Paris" },
-    { k: { fr: "Basé à", en: "Based in" }, v: "Bry-sur-Marne" },
+    { k: { fr: "Basé en", en: "Based in" }, v: "Île-de-France" },
     { k: { fr: "Focus", en: "Focus" }, v: { fr: "Cyber & Réseaux", en: "Cyber & Networks" } },
     { k: { fr: "Langues", en: "Languages" }, v: { fr: "FR · EN", en: "FR · EN" } },
   ],
@@ -235,10 +240,6 @@ export const skills: { label: { fr: string; en: string }; groups: SkillGroup[] }
       items: ["Python", "C", "PHP", "SQL", "MySQL", "HTML"],
     },
     {
-      label: { fr: "Data & Marketing", en: "Data & Marketing" },
-      items: ["Google Analytics", "Google Ads"],
-    },
-    {
       label: { fr: "IA & Outils", en: "AI & Tooling" },
       items: ["Claude", "Claude Code", "IBM SkillsBuild", "Git", "Docker"],
     },
@@ -287,8 +288,8 @@ export const featured = {
     {
       title: { fr: "Politique de confidentialité", en: "Privacy policy" },
       desc: {
-        fr: "Un texte conforme CNIL, personnalisé et prêt à publier sur le site.",
-        en: "A CNIL-compliant, customized policy ready to publish on the website.",
+        fr: "Un texte personnalisé selon l'activité, à relire puis publier sur le site.",
+        en: "A policy tailored to the business, to review and publish on the website.",
       },
     },
     {
@@ -331,7 +332,7 @@ export const featured = {
  * Projets (carousel)
  * ──────────────────────────────────────────────────────────── */
 export const projects: { label: { fr: string; en: string }; items: Project[] } = {
-  label: { fr: "Autres projets", en: "Other projects" },
+  label: { fr: "Autre projet", en: "Other project" },
   items: [
     {
       slug: "vuln-automation",
@@ -346,20 +347,6 @@ export const projects: { label: { fr: string; en: string }; items: Project[] } =
       tech: ["Python", "NVD API (CVSS)", "FIRST API (EPSS)", "Multithreading", "JSON cache", "Excel export"],
       accent: "#12233A",
       links: [],
-    },
-    {
-      slug: "more",
-      tag: { fr: "Bientôt", en: "Soon" },
-      title: { fr: "Prochain projet", en: "Next project" },
-      year: "2026",
-      status: { fr: "En préparation", en: "In the works" },
-      description: {
-        fr: "D'autres projets sont en cours de préparation, autour de la cybersécurité, du réseau et de l'automatisation. Cette section évoluera au fil de mes réalisations.",
-        en: "More projects are in the works, around cybersecurity, networking and automation. This section will grow as I ship.",
-      },
-      tech: [],
-      accent: "#F4F4F5",
-      soon: true,
     },
   ],
 };
@@ -469,8 +456,6 @@ export const certifications: { label: { fr: string; en: string }; items: Certifi
     { name: "Claude Code 101", issuer: "Anthropic", date: { fr: "Juil. 2026", en: "Jul 2026" } },
     { name: "Claude 101", issuer: "Anthropic", date: { fr: "Juil. 2026", en: "Jul 2026" } },
     { name: "AI Fundamentals", issuer: "IBM SkillsBuild", date: { fr: "Juin 2026", en: "Jun 2026" } },
-    { name: "Google Ads Search Certification", issuer: "Google", date: { fr: "Nov. 2025", en: "Nov 2025" } },
-    { name: "Google Analytics Certification", issuer: "Google", date: { fr: "Nov. 2025", en: "Nov 2025" } },
   ],
 };
 
@@ -484,8 +469,8 @@ export const contactSection = {
     en: "Let's work together.",
   },
   subtitle: {
-    fr: "Je recherche un stage en cybersécurité (min. 6 semaines) entre juin et juillet, ainsi qu'une alternance pour ma 3ᵉ année. Un projet, une question, une opportunité ? Écrivez-moi.",
-    en: "I'm looking for a cybersecurity internship (min. 6 weeks) between June and July, as well as an apprenticeship for my 3rd year. A project, a question, an opportunity? Let's talk.",
+    fr: "Je recherche un stage en cybersécurité du 7 juin au 16 juillet 2027 (6 semaines, prolongeable), puis une alternance dès septembre 2027 pour ma 3ᵉ année (2 semaines entreprise / 1 semaine école). Un projet, une question, une opportunité ? Écrivez-moi.",
+    en: "I'm looking for a cybersecurity internship from 7 June to 16 July 2027 (6 weeks, extendable), then an apprenticeship from September 2027 for my 3rd year (2 weeks at work / 1 week at school). A project, a question, an opportunity? Let's talk.",
   },
   emailCta: { fr: "M'envoyer un email", en: "Email me" },
   callCta: { fr: "Réserver un appel", en: "Book a call" },
@@ -508,8 +493,8 @@ export const faq: { label: { fr: string; en: string }; items: FaqItem[] } = {
     {
       q: { fr: "Quel type de stage recherches-tu ?", en: "What kind of internship are you looking for?" },
       a: {
-        fr: "Un stage en cybersécurité (SecOps, réponse à incident, gestion des vulnérabilités) d'une durée minimale de 6 semaines, entre juin et juillet. Je commence aussi à chercher une alternance en cybersécurité pour ma 3ᵉ année.",
-        en: "A cybersecurity internship (SecOps, incident response, vulnerability management), at least 6 weeks long, between June and July. I'm also starting to look for a cybersecurity apprenticeship for my 3rd year.",
+        fr: "Un stage en cybersécurité (SecOps, réponse à incident, gestion des vulnérabilités) du 7 juin au 16 juillet 2027 (6 semaines, prolongeable). Je cherche aussi une alternance en cybersécurité dès septembre 2027, pour ma 3ᵉ année.",
+        en: "A cybersecurity internship (SecOps, incident response, vulnerability management), from 7 June to 16 July 2027 (6 weeks, extendable). I'm also looking for a cybersecurity apprenticeship from September 2027, for my 3rd year.",
       },
     },
     {
