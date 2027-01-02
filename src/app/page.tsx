@@ -1,0 +1,53 @@
+import { Nav } from "@/components/Nav";
+import { Hero } from "@/components/Hero";
+import { Internship } from "@/components/Internship";
+import { ComplianceZen } from "@/components/ComplianceZen";
+import { Skills } from "@/components/Skills";
+import { Contact } from "@/components/Contact";
+import { Footer } from "@/components/Footer";
+import { contact } from "@/content/site";
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Ethan Picolo",
+  jobTitle: "Étudiant en Cybersécurité & Réseaux",
+  email: `mailto:${contact.email}`,
+  url: "https://ethan-picolo.github.io/Portfolio",
+  address: { "@type": "PostalAddress", addressRegion: "Île-de-France", addressCountry: "FR" },
+  alumniOf: [
+    { "@type": "CollegeOrUniversity", name: "EFREI Paris-Panthéon-Assas" },
+    { "@type": "EducationalOrganization", name: "Lycée Polyvalent Louis Armand" },
+  ],
+  sameAs: [contact.linkedin].filter(Boolean),
+  knowsAbout: [
+    "Cybersecurity",
+    "SecOps",
+    "Incident Response",
+    "EDR",
+    "SIEM",
+    "Python",
+    "Active Directory",
+    "Network Defense",
+  ],
+};
+
+export default function Home() {
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+      <Nav />
+      <main>
+        <Hero />
+        <Internship />
+        <ComplianceZen />
+        <Skills />
+        <Contact />
+      </main>
+      <Footer />
+    </>
+  );
+}

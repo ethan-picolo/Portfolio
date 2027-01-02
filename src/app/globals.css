@@ -1,0 +1,51 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: 255 255 255;
+  --surface: 245 245 247;
+  --ink: 29 29 31;
+  --muted: 110 110 115;
+  --line: 210 210 215;
+  --link: 0 102 204;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background: rgb(var(--bg));
+  color: rgb(var(--ink));
+}
+
+:focus-visible {
+  outline: 2px solid rgb(var(--link));
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+@layer components {
+  .page {
+    @apply mx-auto w-full max-w-page px-6;
+  }
+  .title {
+    @apply text-[2.125rem] font-semibold min-[360px]:text-[2.5rem] leading-[1.08] tracking-[-0.025em] sm:text-[3.5rem];
+    text-wrap: balance;
+  }
+  .button {
+    @apply inline-flex min-h-[44px] items-center rounded-full bg-link px-6 text-[17px] text-white transition-colors hover:bg-[#0077ed];
+  }
+  .link {
+    @apply inline-flex min-h-[44px] items-center text-[17px] text-link hover:underline;
+  }
+}
